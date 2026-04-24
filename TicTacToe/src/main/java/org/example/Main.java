@@ -1,31 +1,42 @@
-public class MoveValidationUC5 {
-    public static boolean isValidMove(char[][] board, int row, int col) {
+package org.example;
 
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false;
-        }
-        if (board[row][col] != '-') {
-            return false;
-        }
+public class Main {
 
-        return true;
+    static char[][] board = new char[3][3];
+
+    // Initialize board with empty spaces
+    static void initializeBoard() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                board[i][j] = '-';
+            }
+        }
+    }
+
+    // UC6: Place Move on Board
+    static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
+    }
+
+    // Display board
+    static void printBoard() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                System.out.print(board[i][j] + " ");
+            }
+            System.out.println();
+        }
     }
 
     public static void main(String[] args) {
+        initializeBoard();
 
-        char[][] board = {
-                {'-', '-', '-'},
-                {'-', 'X', '-'},
-                {'-', '-', '-'}
-        };
+        // Sample moves
+        placeMove(0, 0, 'X');
+        placeMove(1, 1, 'O');
+        placeMove(2, 2, 'X');
 
-        int row = 1;
-        int col = 1;
-
-        if (isValidMove(board, row, col)) {
-            System.out.println("Move is valid.");
-        } else {
-            System.out.println("Invalid move! Try again.");
-        }
+        // Print updated board
+        printBoard();
     }
 }
