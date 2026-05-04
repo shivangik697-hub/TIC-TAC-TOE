@@ -1,25 +1,35 @@
-package org.example;
+import java.util.Random;
 
-public class Main {
+public class TicTacToe {
+    public static void updateBoard(char[][] board, int row, int col, char symbol) {
+        board[row][col] = symbol;
+    }
+    public static int[] convertSlotToPosition(int slot) {
+        int row = (slot - 1) / 3;
+        int col = (slot - 1) % 3;
+        return new int[]{row, col};
+    }
+    public static boolean isValidMove(char[][] board, int row, int col) {
+        return board[row][col] == '-';
+    }
+    public static void computerMove(char[][] board, char symbol) {
+        Random rand = new Random();
+        int slot, row, col;
 
-    static char[][] board = new char[3][3];
+        while (true) {
+            slot = rand.nextInt(9) + 1; // 1–9
+            int[] pos = convertSlotToPosition(slot);
+            row = pos[0];
+            col = pos[1];
 
-    // Initialize board with empty spaces
-    static void initializeBoard() {
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                board[i][j] = '-';
+            if (isValidMove(board, row, col)) {
+                updateBoard(board, row, col, symbol);
+                System.out.println("Computer chose slot: " + slot);
+                break;
             }
         }
     }
-
-    // UC6: Place Move on Board
-    static void placeMove(int row, int col, char symbol) {
-        board[row][col] = symbol;
-    }
-
-    // Display board
-    static void printBoard() {
+    public static void displayBoard(char[][] board) {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 System.out.print(board[i][j] + " ");
@@ -27,16 +37,13 @@ public class Main {
             System.out.println();
         }
     }
-
     public static void main(String[] args) {
-        initializeBoard();
-
-        // Sample moves
-        placeMove(0, 0, 'X');
-        placeMove(1, 1, 'O');
-        placeMove(2, 2, 'X');
-
-        // Print updated board
-        printBoard();
+        char[][] board = {
+                {'-', '-', '-'},
+                {'-', '-', '-'},
+                {'-', '-', '-'}
+        };
+        computerMove(board, 'O');
+        displayBoard(board);
     }
 }
